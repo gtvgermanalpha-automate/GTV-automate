@@ -83,9 +83,18 @@ def _temp_raise_setting():
                        "until": "2026-11-30"})
 
 
-def test_plus_15_schedule_keeps_the_window_on_the_same_rows_as_the_code_schedule():
+def test_plus_15_schedule_keeps_the_window_on_the_same_rows_as_the_code_schedule(monkeypatch):
     # 2026-11-23: every band +15 points (100->115, 80->95, 40->55, 20->35) and the GBP 10-20 window 15 -> 30. The window is anchored on
     # the CODE bands, so exactly the rows that sit in the window today are in it - none slide in or out when the bands move.
+    # The schedule ends 2026-11-30, so the clock is pinned inside the window (the test broke by itself on 1 Dec).
+    from datetime import datetime as real_datetime, timezone as tz
+
+    class FakeDatetime(real_datetime):
+        @classmethod
+        def now(cls, tzinfo=None):
+            return real_datetime(2026, 11, 25, 12, 0, tzinfo=tz.utc)
+
+    monkeypatch.setattr(pricing, "datetime", FakeDatetime)
     costs = [round(0.5 * n, 2) for n in range(1, 400)]          # GBP 0.50 .. 199.50
     try:
         install(None)
