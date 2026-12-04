@@ -114,3 +114,4 @@ Ebay-157617590047-5
 # 2026-12-01 the nightly found these listings showing ANOTHER product - zeroed and frozen automatically; release only after the page or the row is fixed
 # 2026-12-02 the nightly found these listings showing ANOTHER product - zeroed and frozen automatically; release only after the page or the row is fixed
 711301347540  # Sheet1 row 2003: row = Ear Wax Removal, Electric Ear Cleaner with Re | page = Ear Wax Removal Kit Electric Irrigation Flush
+# 2026-12-04 the nightly found these listings showing ANOTHER product - zeroed and frozen automatically; release only after the page or the row is fixed
