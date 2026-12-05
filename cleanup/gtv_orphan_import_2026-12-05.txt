@@ -1,0 +1,35 @@
+# GTV orphans with letter-free SKUs -> Amazon tab rows (user 2026-12-05: paste without-alphabet orphans; stock 0 until links are added). sku|price|title
+123987654988|349.99|TCL 55V6C-UK 55" 4K Ultra HD, HDR TV, Smart TV Powered by Go
+298715967651|81.94|TRIUMPHKEY 100 * 80cm L Shaped Computer Desk with Reversible
+346673085662|465.33|TCL 10kg Energy-Saving Front Load Washer - 1200rpm High-Spee
+346683884804|395.85|TCL 9kg, A-10% Class Energy Efficient, Front Load Washing Ma
+346695863965|398.67|TCL 9kg, A-10% Class Energy Efficient, Front Load Washing Ma
+346708094737|292.00|TCL 6kg B Class Energy-Saving Front Load Washer - 1000rpm Fa
+346784501310|248.77|4KG Vented Tumble Dryer, 1200W Compact Smart Dryer, 6 Drying
+355463073932|25.59|Crock-Pot Slow Cooker
+356347168447|61.45|100L Festival Trolley Foldable Trolley on Wheels- Collapsibl
+357578768888|51.20|Tristar Stainless Steel Deep Fryer 3L, ***W Electric Fryer
+358506218604|305.85|Shark FlexBreeze High-Velocity 12 in 1 Fan, Adjustable Tilt,
+359701428836|190.23|Cuisinart Chef’s Classic Stainless Steel Cookware Set
+360856473084|131.69|Toshiba Black Microwave 20 Liter Digital 800W Microwave Oven
+360863723851|153.64|Toshiba Black Mirror Microwave 900w 23L Microwave Oven with
+453400205849|51.20|LINKChef Food Processor, Dual-Speed Mini Electric Vegetable
+454549036899|68.17|Morphy Richards Illumination 4 Slice Toaster, 7 Toast Settin
+456293937361|175.60|Warriors1 5 in 1 Pod Coffee Machines for Nespresso Original,
+458894347761|135.97|GarveeMore Breakfast Bar Table and Chairs Set for 2, Kitchen
+459257863423|125.72|GarveeMore Breakfast Bar Table and Chairs Set for 2, Kitchen
+459267166408|149.14|GarveeMore Breakfast Bar Table and Chairs Set for 2, Kitchen
+459307512554|125.72|GarveeMore Breakfast Bar Table and Chairs Set for 2, Kitchen
+467316142839|141.92|Hiepunos Single Mattress,10.2 INCH Hybrid Memory Foam and In
+467389109869|292.67|Hiepunos Small Double Mattress,11 Inch Medium Firm Memory Fo
+471696105841|563.32|Toshiba UF3F 65 Inch Fire 4K HDR TV, TRU Picture Engine, HDR
+471703921877|393.72|Toshiba UF3F 50 Inch Fire 4K HDR TV, TRU Picture Engine, HDR
+471744165414|78.52|aeac Smart Watch for Men Women, AMOLED Ultra-Clear Screen Ac
+5055862342374|633.72|Toshiba UF3F53DB 65" 4K Ultra HD Smart Fire TV - 65UF3F53DB
+5060491778487|129.99|Collective Minds Cronus Zen PS4, Xbox Series, Xbox One, Gami
+5901292526368|799.01|TCL V6C 75" 4K Ultra HD Smart Google TV [2025] – Immersive,
+5901292526375|599.99|TCL V6C 65" 4K Ultra HD Smart Google TV [2025] – Stunning Pi
+5901292526382|299.99|TCL V6C 55" 4K Ultra HD Smart Google TV [2025] – Crisp, Imme
+730384828913|122.93|200W High Flexible Solar Panel 12V for Caravan RV Boat Campe
+79251***000|19.50|Extra Large Hooded Cat Litter Trays Fully Enclosed Anti-Spla
+854001229348|179.99|XXL Orthopedic Dog Bed Tremendous Sofa Bed Rich Foam Cushion
