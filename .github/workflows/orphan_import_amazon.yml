@@ -1,0 +1,40 @@
+name: Orphan Import to Amazon Tab (named SKUs)
+
+# Appends the orphan listings named in a committed list file as Amazon-tab rows: SKU, Title, Selling Price,
+# Stock 0, a Sync Status note. No Supplier URL, so the sync skips them until the user adds the link.
+# See orphan_import_amazon.py. Sheet-only - no OnBuy calls, so no onbuy-api concurrency group.
+
+on:
+  workflow_dispatch:
+    inputs:
+      list_file:
+        description: "Repo path of the list (lines: sku|price|title)"
+        required: true
+      dry_run:
+        description: "yes = print the plan only, no = append the rows"
+        required: false
+        default: "yes"
+      tab:
+        description: "Product tab to append to"
+        required: false
+        default: "Amazon"
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: |
+          pip install --upgrade pip
+          pip install -r requirements.txt
+      - name: Append orphan rows
+        env:
+          GOOGLE_CREDENTIALS: ${{ secrets.GOOGLE_CREDENTIALS }}
+          LIST_FILE: ${{ inputs.list_file }}
+          TAB: ${{ inputs.tab }}
+          DRY_RUN: ${{ inputs.dry_run == 'no' && '0' || '1' }}
+        run: python orphan_import_amazon.py
