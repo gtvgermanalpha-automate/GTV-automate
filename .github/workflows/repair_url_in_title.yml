@@ -1,0 +1,39 @@
+name: Repair URL-in-Title rows (paste gone one column wide)
+
+# Moves a supplier link out of the Title column into Supplier URL for rows in a range whose Supplier URL
+# is empty. Sheet-only - no OnBuy calls. See repair_url_in_title.py.
+
+on:
+  workflow_dispatch:
+    inputs:
+      rows:
+        description: "Row range, e.g. 5254-5506"
+        required: true
+      tab:
+        description: "Product tab"
+        required: false
+        default: "Amazon"
+      dry_run:
+        description: "yes = print the plan only, no = write"
+        required: false
+        default: "yes"
+
+jobs:
+  repair:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: |
+          pip install --upgrade pip
+          pip install -r requirements.txt
+      - name: Move links into Supplier URL
+        env:
+          GOOGLE_CREDENTIALS: ${{ secrets.GOOGLE_CREDENTIALS }}
+          ROWS: ${{ inputs.rows }}
+          TAB: ${{ inputs.tab }}
+          DRY_RUN: ${{ inputs.dry_run == 'no' && '0' || '1' }}
+        run: python repair_url_in_title.py
