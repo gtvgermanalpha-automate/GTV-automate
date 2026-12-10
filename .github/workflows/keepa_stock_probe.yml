@@ -1,0 +1,25 @@
+name: Probe Keepa stock data (read-only)
+
+on:
+  workflow_dispatch:
+    inputs:
+      asins:
+        description: "ASINs to probe, comma-separated"
+        required: true
+
+# Reads Keepa only - no sheet, no OnBuy, so it stays outside the onbuy-api group.
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - name: Probe
+        env:
+          KEEPA_API_KEY: ${{ secrets.KEEPA_API_KEY }}
+          ASINS: ${{ inputs.asins }}
+        run: python -u keepa_stock_probe.py
