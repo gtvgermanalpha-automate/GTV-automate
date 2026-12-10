@@ -18,6 +18,7 @@ Amazon-only keys, so the row loop downstream stays supplier-agnostic.
 import logging
 import math
 import os
+import random
 import re
 import time
 from datetime import datetime, timezone
@@ -524,7 +525,9 @@ class KeepaClient:
         if not flagged:
             return {}
         if len(flagged) > BUYBOX_PASS_MAX:
-            logger.warning("Keepa Buy Box pass: %d product(s) flagged, only the first %d are looked up this run (KEEPA_BUYBOX_PASS_MAX) - the others keep the old rule", len(flagged), BUYBOX_PASS_MAX)
+            # Shuffle before cutting: a fixed head would get checked every run and the tail never (seen 12-10).
+            random.shuffle(flagged)
+            logger.warning("Keepa Buy Box pass: %d product(s) flagged, a random %d are looked up this run (KEEPA_BUYBOX_PASS_MAX) - the others keep the old rule", len(flagged), BUYBOX_PASS_MAX)
             flagged = flagged[:BUYBOX_PASS_MAX]
         found = {}
         try:
