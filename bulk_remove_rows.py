@@ -54,7 +54,14 @@ def main():
     per_tab = {}        # tab title -> [row numbers]
     near_misses = []
     was_on_onbuy = 0
+    import sheet_tabs
+    product_titles = {sheet_tabs.product_sheet(book).title, "Amazon"}
     for tab in book.worksheets():
+        # Product tabs only (2026-12-10): backup tabs ("Prices evened ...", "Purged ...", "Removed ...")
+        # also carry a SKU column, and deleting their rows erases the audit history. ALL_TABS=1 restores
+        # the old whole-book sweep.
+        if tab.title not in product_titles and (os.getenv("ALL_TABS") or "").strip().lower() not in ("1", "yes", "true"):
+            continue
         header = [str(h).strip() for h in tab.row_values(1)]
         if "SKU" not in header:
             continue
