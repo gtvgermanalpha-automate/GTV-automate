@@ -25,6 +25,10 @@ def fetch(extra, label):
             "buyBoxIsAmazon": stats.get("buyBoxIsAmazon"),
             "stats_stock_fields": {k: v for k, v in stats.items() if "tock" in k.lower()},
             "product_stock_fields": {k: type(v).__name__ for k, v in p.items() if "tock" in k.lower()},
+            # Keepa minutes -> age in hours (KeepaTime = unix/60 - 21564000); how stale the snapshot is.
+            "ages_hours": {k: round((__import__("time").time() / 60 - 21564000 - p[k]) / 60, 1)
+                           for k in ("lastUpdate", "lastStockUpdate", "lastPriceChange", "lastOffersUpdate")
+                           if isinstance(p.get(k), int) and p[k] > 0},
         }
         offers = p.get("offers") or []
         report["offers_count"] = len(offers)
