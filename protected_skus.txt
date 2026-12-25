@@ -121,3 +121,5 @@ Ebay-157617590047-5
 # 2026-12-16 the nightly found these listings showing ANOTHER product - zeroed and frozen automatically; release only after the page or the row is fixed
 # 2026-12-18 the nightly found these listings showing ANOTHER product - zeroed and frozen automatically; release only after the page or the row is fixed
 # 2026-12-23 the nightly found these listings showing ANOTHER product - zeroed and frozen automatically; release only after the page or the row is fixed
+# 2026-12-25 the nightly found these listings showing ANOTHER product - zeroed and frozen automatically; release only after the page or the row is fixed
+820466153214  # Amazon row 3581: row = Pyle 6x8 Car Speakers 15x20cm 3-Way Coaxial D | page = Pyle 3-Way 360-Watt Vehicle Audio System – 15
